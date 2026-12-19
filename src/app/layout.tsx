@@ -4,21 +4,29 @@ import { Navigation } from '@/components/Navigation'
 import ThemeSwitch from '@/components/ThemeSwitch'
 import { WEBSITE_HOST_URL } from '@/lib/constants'
 import type { Metadata } from 'next'
-import { Libre_Baskerville, Roboto_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import './global.css'
 import './images.css'
 
-const serif = Libre_Baskerville({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  style: ['normal', 'italic'],
+// Same files Google Fonts serves, kept in the repo. Fetching them at build time broke deploys
+// whenever Google answered with a font URL this Next version can't parse.
+const serif = localFont({
+  src: [
+    { path: './fonts/libre-baskerville-normal-400-700.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/libre-baskerville-normal-400-700.woff2', weight: '700', style: 'normal' },
+    { path: './fonts/libre-baskerville-italic-400-700.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/libre-baskerville-italic-400-700.woff2', weight: '700', style: 'italic' },
+  ],
   variable: '--font-serif',
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 })
 
-const mono = Roboto_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const mono = localFont({
+  src: [
+    { path: './fonts/roboto-mono-normal-400-500.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/roboto-mono-normal-400-500.woff2', weight: '500', style: 'normal' },
+  ],
   variable: '--font-mono',
   display: 'swap',
 })
