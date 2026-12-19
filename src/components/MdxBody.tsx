@@ -26,7 +26,11 @@ import {
 // components rather than server-side client-module proxies, which the MDX runtime
 // cannot inspect ("Cannot access X.propTypes on the server").
 const mdxComponents: MDXComponents = {
-  a: ({ href, children }) => <Link href={href as string}>{children}</Link>,
+  a: ({ href, children, ref, ...rest }) => (
+    <Link href={href as string} {...rest}>
+      {children}
+    </Link>
+  ),
   Image: (props) => <FadeImage {...(props as any)} />,
   Break,
   Generations,

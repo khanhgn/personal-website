@@ -20,5 +20,6 @@ export default async function Image({ params }: { params: { slug: string } }) {
     footer: post ? format(parseISO(post.date), 'yyyy-MM-dd') : '',
     tagline: part ? post?.description.replace(/^Part \d of \d\.\s*/, '') : post?.description,
     image: art,
+    cropFromTop: post?.cardCrop === 'top',
   })
 }

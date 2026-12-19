@@ -36,7 +36,12 @@ const Post = defineDocumentType(() => ({
     },
     imageLayout: {
       type: 'string',
-      description: "Set to 'wide' for a landscape lead image shown full width under the title",
+      description: "'wide' for a 1200x630 lead image shown full width under the title, 'full' for a 5:4 painting",
+      required: false,
+    },
+    cardCrop: {
+      type: 'string',
+      description: "'top' keeps the top of a tall image on the share card; the default crops from the centre",
       required: false,
     },
     imageCaption: {

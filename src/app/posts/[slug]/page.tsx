@@ -84,7 +84,7 @@ const PostLayout = ({ params }: { params: { slug: string } }) => {
       <header
         className={
           post.image
-            ? `post-header has-image${post.imageLayout === 'wide' ? ' wide' : ''}`
+            ? `post-header has-image${post.imageLayout === 'wide' ? ' wide' : post.imageLayout === 'full' ? ' wide full' : ''}`
             : 'post-header'
         }
       >
@@ -100,7 +100,7 @@ const PostLayout = ({ params }: { params: { slug: string } }) => {
                 src={post.image}
                 alt=""
                 fill
-                sizes={post.imageLayout === 'wide' ? '(max-width: 700px) 100vw, 640px' : '(max-width: 600px) 100vw, 300px'}
+                sizes={post.imageLayout ? '(max-width: 700px) 100vw, 640px' : '(max-width: 600px) 100vw, 300px'}
                 priority
               />
             </div>

@@ -4960,3 +4960,34 @@ header.post-header.wide .post-header-frame img {
 }
 
 /* no scroll (end) */
+
+/* A 5:4 painting as the lead image, full width and uncropped */
+header.post-header.wide.full .post-header-frame {
+  max-height: none;
+  aspect-ratio: 4157 / 3361;
+}
+
+/* Footnotes: small raised numbers in the text, sources listed at the end */
+.post sup {
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+
+.post .footnotes {
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.post .footnotes h2 {
+  font-size: 1rem;
+  margin-top: 0;
+  border: 0;
+}
+
+.post .footnotes li p {
+  margin: 0.4em 0;
+}

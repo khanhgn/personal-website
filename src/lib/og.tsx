@@ -88,12 +88,14 @@ export async function renderOgCard({
   footer,
   tagline,
   image,
+  cropFromTop = false,
 }: {
   kicker: string
   title: string
   footer: string
   tagline?: string
   image?: string | null
+  cropFromTop?: boolean
 }) {
   const fonts = await loadFonts(`${kicker}${title}${footer}${tagline ?? ''} .,'-:/∇∴—`)
   const big = title.length > 30 ? 64 : title.length > 14 ? 84 : 112
@@ -104,8 +106,15 @@ export async function renderOgCard({
     return new ImageResponse(
       (
         <div style={{ width: 1200, height: 630, display: 'flex', position: 'relative', background: ink, color: paper }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={image} width={1200} height={630} style={{ position: 'absolute', top: 0, left: 0, width: 1200, height: 630, objectFit: 'cover', objectPosition: '50% 62%' }} alt="" />
+          {/* The card renderer ignores objectPosition and crops from the centre, so to keep the top
+              of a tall picture we set only the width and let the foot run off the card */}
+          {cropFromTop ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={image} width={1200} style={{ position: 'absolute', top: 0, left: 0, width: 1200 }} alt="" />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={image} width={1200} height={630} style={{ position: 'absolute', top: 0, left: 0, width: 1200, height: 630, objectFit: 'cover', objectPosition: '50% 62%' }} alt="" />
+          )}
           <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 300, display: 'flex', background: 'linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.72) 100%)' }} />
           <div style={{ position: 'absolute', top: 44, left: 52, display: 'flex' }}>
             <svg width="84" height="42" viewBox="0 0 112 56"><path d="M4 6 H52 L28 50 Z" fill="none" stroke={paper} strokeWidth="6" strokeLinejoin="round" /><circle cx="90" cy="18" r="6" fill={paper} /><circle cx="78" cy="40" r="6" fill={paper} /><circle cx="102" cy="40" r="6" fill={paper} /></svg>
