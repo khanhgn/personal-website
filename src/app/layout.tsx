@@ -1,5 +1,6 @@
 import { ThemeProvider } from '@/app/providers'
 import { Container } from '@/components/Container'
+import { EmbossedPaper } from '@/components/EmbossedPaper'
 import { Navigation } from '@/components/Navigation'
 import ThemeSwitch from '@/components/ThemeSwitch'
 import { WEBSITE_HOST_URL } from '@/lib/constants'
@@ -66,6 +67,7 @@ export default function RootLayout({
     <html lang="en" className={`${serif.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <EmbossedPaper />
           <header className="site-header">
             <Container className="site-header-inner">
               <Navigation />
